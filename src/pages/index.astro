@@ -1,0 +1,101 @@
+---
+import { Clock, MessagesSquare, ShieldCheck } from 'lucide-react';
+import CtaBand from '@/components/CtaBand.astro';
+import Faq from '@/components/Faq.astro';
+import Hero from '@/components/Hero.astro';
+import Section from '@/components/Section.astro';
+import Reveal from '@/components/react/Reveal';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { faqSchema } from '@/lib/seo';
+import { SITE } from '@/site.config';
+
+const features = [
+	{
+		icon: MessagesSquare,
+		title: 'Straight answers',
+		text: 'You talk to the people doing the work, and you always know where things stand.'
+	},
+	{
+		icon: Clock,
+		title: 'On time',
+		text: 'A clear plan before we start, and a date we keep.'
+	},
+	{
+		icon: ShieldCheck,
+		title: 'Done properly',
+		text: 'Careful work, checked before you see it and supported after.'
+	}
+];
+
+const steps = [
+	{ title: 'Tell us what you need', text: 'A short form or a call. No preparation required.' },
+	{ title: 'Get a clear plan', text: 'What we will do, how long it takes and what it costs.' },
+	{ title: 'We get to work', text: 'With regular updates until it is finished.' }
+];
+
+const faqs = [
+	{
+		question: 'How quickly will I hear back?',
+		answer: 'Within one business day. Usually sooner.'
+	},
+	{
+		question: 'What does it cost?',
+		answer: 'It depends on the work. You get a fixed quote before anything starts.'
+	},
+	{
+		question: 'Where do you work?',
+		answer: 'We are based in Rochester and work with clients across the region.'
+	}
+];
+---
+
+<BaseLayout schema={[faqSchema(faqs)]}>
+	<Hero
+		eyebrow={SITE.name}
+		title="A clear headline about what you do"
+		lead="One or two sentences on who it is for and why it is worth their time. Replace this with the client's own words."
+		primary={SITE.cta}
+		secondary={{ href: '/about', label: 'About us' }}
+	/>
+
+	<Section
+		eyebrow="Why us"
+		title="Three reasons people choose us"
+		lead="Short, concrete and true. Each one should be something a customer would say back to you."
+		tone="surface"
+	>
+		<div class="grid gap-5 md:grid-cols-3">
+			{features.map((feature, i) => (
+				<Reveal client:visible delay={i * 0.08}>
+					<div class="border-line bg-ground rounded-card h-full border p-6">
+						<feature.icon className="text-brand size-6" aria-hidden="true" />
+						<h3 class="mt-4 text-lg font-semibold">{feature.title}</h3>
+						<p class="text-muted mt-2">{feature.text}</p>
+					</div>
+				</Reveal>
+			))}
+		</div>
+	</Section>
+
+	<Section eyebrow="How it works" title="Three steps, start to finish">
+		<ol class="grid gap-8 md:grid-cols-3">
+			{steps.map((step, i) => (
+				<li>
+					<span class="bg-brand text-brand-ink grid size-9 place-items-center rounded-full text-sm font-semibold">
+						{i + 1}
+					</span>
+					<h3 class="mt-4 text-lg font-semibold">{step.title}</h3>
+					<p class="text-muted mt-2">{step.text}</p>
+				</li>
+			))}
+		</ol>
+	</Section>
+
+	<Section eyebrow="Questions" title="Good to know" tone="surface" centered>
+		<Faq items={faqs} />
+	</Section>
+
+	<div class="pt-16 sm:pt-24">
+		<CtaBand />
+	</div>
+</BaseLayout>

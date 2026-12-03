@@ -1,0 +1,46 @@
+---
+import CtaBand from '@/components/CtaBand.astro';
+import PageIntro from '@/components/PageIntro.astro';
+import Section from '@/components/Section.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/site.config';
+
+const facts = [
+	{ value: '2015', label: 'Founded' },
+	{ value: '400+', label: 'Projects delivered' },
+	{ value: '12', label: 'People on the team' }
+];
+---
+
+<BaseLayout title="About" description={`Who ${SITE.name} is, how we work, and what we care about.`}>
+	<PageIntro
+		eyebrow="About"
+		title={`The people behind ${SITE.name}`}
+		lead="A paragraph on where the business came from and what it is like to work with."
+	/>
+
+	<Section>
+		<div class="grid gap-12 md:grid-cols-[1.4fr_1fr]">
+			<div class="text-muted space-y-5 text-lg leading-relaxed">
+				<p>
+					Tell the story here: why the business started, who it serves, and what it does
+					differently. Two or three short paragraphs are plenty.
+				</p>
+				<p>
+					Write it the way the owner would say it across a table. Specifics beat adjectives: a
+					number, a name, a year.
+				</p>
+			</div>
+			<dl class="border-line divide-line rounded-card divide-y border">
+				{facts.map((fact) => (
+					<div class="flex items-baseline justify-between gap-6 p-5">
+						<dt class="text-muted">{fact.label}</dt>
+						<dd class="text-2xl font-semibold tabular-nums">{fact.value}</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+	</Section>
+
+	<CtaBand />
+</BaseLayout>

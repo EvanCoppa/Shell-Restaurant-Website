@@ -1,0 +1,43 @@
+---
+import { cn } from '@/lib/utils';
+
+/**
+ * A band of the page: consistent width and spacing, with an optional heading
+ * block. `tone="surface"` sets it on the tinted ground.
+ */
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	title?: string;
+	lead?: string;
+	tone?: 'ground' | 'surface';
+	/** Center the heading block. */
+	centered?: boolean;
+	class?: string;
+}
+
+const {
+	id,
+	eyebrow,
+	title,
+	lead,
+	tone = 'ground',
+	centered = false,
+	class: className
+} = Astro.props;
+---
+
+<section {id} class={cn('py-16 sm:py-24', tone === 'surface' && 'bg-surface', className)}>
+	<div class="max-w-page mx-auto px-5 sm:px-8">
+		{(eyebrow || title || lead) && (
+			<div class={cn('mb-10 max-w-2xl sm:mb-14', centered && 'mx-auto text-center')}>
+				{eyebrow && (
+					<p class="text-brand text-sm font-semibold tracking-wide uppercase">{eyebrow}</p>
+				)}
+				{title && <h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>}
+				{lead && <p class="text-muted mt-4 text-lg">{lead}</p>}
+			</div>
+		)}
+		<slot />
+	</div>
+</section>

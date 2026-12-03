@@ -1,0 +1,33 @@
+---
+import PageIntro from '@/components/PageIntro.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/site.config';
+
+/**
+ * A placeholder to be replaced with the client's own text, reviewed by
+ * whoever advises them. It is not legal advice, and a site must not launch on
+ * it as it stands.
+ */
+const updated = 'January 1, 2026';
+---
+
+<BaseLayout title="Terms of use" description={`Terms of use for ${SITE.name}.`}>
+	<PageIntro title="Terms of use" lead={`Last updated ${updated}`} />
+	<div class="prose-page mx-auto max-w-3xl px-5 py-14 sm:px-8">
+		<p>
+			This is placeholder text. Replace it with {SITE.name}’s own terms before the site goes live.
+		</p>
+		<h2>Using this site</h2>
+		<p>
+			The content on this site is for general information. It may change without notice and is not
+			an offer or a guarantee of any service.
+		</p>
+		<h2>Our content</h2>
+		<p>The text, images and design of this site belong to {SITE.name} unless stated otherwise.</p>
+		<h2>Contact</h2>
+		<p>
+			Questions about these terms can be sent to
+			<a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>.
+		</p>
+	</div>
+</BaseLayout>

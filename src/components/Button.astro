@@ -1,0 +1,29 @@
+---
+import { cn } from '@/lib/utils';
+
+/** A link drawn as a button. `primary` is the page's one main action; `outline` is everything else. */
+interface Props {
+	href: string;
+	variant?: 'primary' | 'outline';
+	size?: 'md' | 'lg';
+	class?: string;
+	[key: `data-${string}`]: string | undefined;
+}
+
+const { href, variant = 'primary', size = 'md', class: className, ...rest } = Astro.props;
+---
+
+<a
+	{href}
+	class={cn(
+		'inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors',
+		size === 'lg' ? 'h-12 px-6 text-base' : 'h-10 px-5 text-sm',
+		variant === 'primary'
+			? 'bg-brand text-brand-ink hover:opacity-90'
+			: 'border-line text-ink hover:bg-surface border',
+		className
+	)}
+	{...rest}
+>
+	<slot />
+</a>

@@ -1,0 +1,37 @@
+---
+import { PUBLIC_GTM_ID } from 'astro:env/client';
+
+/**
+ * Google Tag Manager, only when PUBLIC_GTM_ID is set. `part` is where the
+ * snippet goes: the script in the head, the no-script frame at the top of the
+ * body. Events are pushed by src/lib/analytics.ts.
+ */
+interface Props {
+	part: 'head' | 'body';
+}
+
+const { part } = Astro.props;
+const gtmId = PUBLIC_GTM_ID && /^GTM-[A-Z0-9]+$/.test(PUBLIC_GTM_ID) ? PUBLIC_GTM_ID : null;
+const showHead = gtmId !== null && part === 'head';
+const showBody = gtmId !== null && part === 'body';
+---
+
+{showHead && <script is:inline define:vars={{ gtmId }}>
+	window.dataLayer = window.dataLayer || [];
+	window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+	const tag = document.createElement('script');
+	tag.async = true;
+	tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+	document.head.appendChild(tag);
+</script>}
+{showBody && (
+	<noscript>
+		<iframe
+			src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+			height="0"
+			width="0"
+			style="display:none;visibility:hidden"
+			title="Google Tag Manager"
+		/>
+	</noscript>
+)}

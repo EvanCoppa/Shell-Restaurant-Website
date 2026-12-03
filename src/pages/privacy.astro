@@ -1,0 +1,39 @@
+---
+import PageIntro from '@/components/PageIntro.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/site.config';
+
+/**
+ * A placeholder to be replaced with the client's own text, reviewed by
+ * whoever advises them. It is not legal advice, and a site must not launch on
+ * it as it stands.
+ */
+const updated = 'January 1, 2026';
+---
+
+<BaseLayout title="Privacy policy" description={`Privacy policy for ${SITE.name}.`}>
+	<PageIntro title="Privacy policy" lead={`Last updated ${updated}`} />
+	<div class="prose-page mx-auto max-w-3xl px-5 py-14 sm:px-8">
+		<p>
+			This is placeholder text. Replace it with {SITE.name}’s own policy before the site goes live.
+		</p>
+		<h2>What we collect</h2>
+		<p>
+			When you send a form on this site we receive what you type into it (your name, email address,
+			phone number and message) along with the page you arrived on and how you found us, such as a
+			search engine or an advertisement.
+		</p>
+		<h2>How we use it</h2>
+		<ul>
+			<li>To reply to you and provide what you asked for.</li>
+			<li>To understand which of our pages and campaigns are useful.</li>
+		</ul>
+		<h2>Who we share it with</h2>
+		<p>We keep your details in the systems we use to run the business. We do not sell them.</p>
+		<h2>Your choices</h2>
+		<p>
+			To see, correct or delete what we hold about you, write to
+			<a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>.
+		</p>
+	</div>
+</BaseLayout>

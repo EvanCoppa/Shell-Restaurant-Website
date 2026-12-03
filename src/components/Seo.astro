@@ -1,0 +1,50 @@
+---
+import { absoluteUrl, pageTitle } from '@/lib/seo';
+import { SITE } from '@/site.config';
+
+/**
+ * A page's metadata: title, description, canonical address, link-preview
+ * tags, and any structured data it hands in. Every page gets one through
+ * BaseLayout.
+ */
+interface Props {
+	/** The page's own name; the home page leaves it out. */
+	title?: string | undefined;
+	description?: string | undefined;
+	/** A path under `public/` for this page's link preview. */
+	image?: string | undefined;
+	/** Keep this page out of search results (a thank-you page, a 404). */
+	noindex?: boolean | undefined;
+	/** schema.org objects to print as JSON-LD. */
+	schema?: Record<string, unknown>[] | undefined;
+}
+
+const {
+	title,
+	description = SITE.description,
+	image = SITE.socialImage,
+	noindex = false
+} = Astro.props;
+const schema = Astro.props.schema ?? [];
+const fullTitle = pageTitle(title);
+const canonical = absoluteUrl(Astro.url.pathname);
+const imageUrl = absoluteUrl(image);
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta name="twitter:card" content="summary_large_image" />
+
+{schema.map((item) => (
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />
+))}

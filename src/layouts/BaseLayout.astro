@@ -1,0 +1,75 @@
+---
+import '@/styles/global.css';
+import Analytics from '@/components/Analytics.astro';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import Seo from '@/components/Seo.astro';
+import { businessSchema } from '@/lib/seo';
+import { SITE } from '@/site.config';
+
+/**
+ * Every page's frame: the document head, the header, the footer. A page
+ * passes its own title and description, and any structured data beyond the
+ * business itself.
+ */
+interface Props {
+	title?: string;
+	description?: string;
+	image?: string;
+	noindex?: boolean;
+	schema?: Record<string, unknown>[];
+}
+
+const { title, description, image, noindex, schema = [] } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content={SITE.themeColor} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<Seo {title} {description} {image} {noindex} schema={[businessSchema(), ...schema]} />
+		<noscript>
+			<style>
+				[data-reveal] {
+					opacity: 1 !important;
+					transform: none !important;
+				}
+			</style>
+		</noscript>
+		<Analytics part="head" />
+	</head>
+	<body class="flex min-h-svh flex-col">
+		<Analytics part="body" />
+		<a
+			href="#main"
+			class="bg-brand text-brand-ink sr-only z-50 rounded-full px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+		>
+			Skip to content
+		</a>
+		<Header />
+		<main id="main" class="flex-1">
+			<slot />
+		</main>
+		<Footer />
+		<script>
+			import { track } from '@/lib/analytics';
+			import { rememberArrival } from '@/lib/attribution';
+
+			// How this visit arrived, kept for whichever form it ends at.
+			rememberArrival();
+
+			// A link reports itself: data-track="phone_call" data-track-location="footer".
+			document.addEventListener('click', (event) => {
+				const target =
+					event.target instanceof Element ? event.target.closest('[data-track]') : null;
+				if (!(target instanceof HTMLElement)) return;
+				const name = target.dataset.track;
+				if (name) track(name, { location: target.dataset.trackLocation ?? '' });
+			});
+		</script>
+	</body>
+</html>

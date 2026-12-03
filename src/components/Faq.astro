@@ -1,0 +1,29 @@
+---
+/**
+ * Questions and answers, as native disclosures: they work with no script and
+ * a search engine reads every answer. Hand the same list to `faqSchema()` for
+ * the page's structured data.
+ */
+interface Props {
+	items: { question: string; answer: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="divide-line border-line mx-auto max-w-3xl divide-y border-y">
+	{items.map((item) => (
+		<details class="group py-5">
+			<summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-medium [&::-webkit-details-marker]:hidden">
+				{item.question}
+				<span
+					aria-hidden="true"
+					class="text-muted text-xl leading-none transition-transform group-open:rotate-45"
+				>
+					+
+				</span>
+			</summary>
+			<p class="text-muted mt-3 leading-relaxed">{item.answer}</p>
+		</details>
+	))}
+</div>

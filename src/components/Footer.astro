@@ -1,0 +1,87 @@
+---
+import { SITE } from '@/site.config';
+
+const { contact } = SITE;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-line border-t">
+	<div class="max-w-page mx-auto grid gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]">
+		<div>
+			<p class="text-lg font-semibold tracking-tight">{SITE.name}</p>
+			<p class="text-muted mt-2 max-w-xs text-sm">{SITE.tagline}</p>
+		</div>
+		<nav aria-label="Footer" class="text-sm">
+			<p class="font-semibold">Explore</p>
+			<ul class="text-muted mt-3 space-y-2">
+				{SITE.nav.map((link) => (
+					<li>
+						<a href={link.href} class="hover:text-ink transition-colors">
+							{link.label}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+		<div class="text-sm">
+			<p class="font-semibold">Contact</p>
+			<ul class="text-muted mt-3 space-y-2">
+				{contact.phone && (
+					<li>
+						<a
+							href={`tel:${contact.phoneHref}`}
+							class="hover:text-ink transition-colors"
+							data-track="phone_call"
+							data-track-location="footer"
+						>
+							{contact.phone}
+						</a>
+					</li>
+				)}
+				<li>
+					<a
+						href={`mailto:${contact.email}`}
+						class="hover:text-ink transition-colors"
+						data-track="email_click"
+						data-track-location="footer"
+					>
+						{contact.email}
+					</a>
+				</li>
+				{contact.address && (
+					<li>
+						{contact.address.street}
+						<br />
+						{contact.address.city}, {contact.address.region} {contact.address.postalCode}
+					</li>
+				)}
+			</ul>
+		</div>
+	</div>
+	<div class="border-line border-t">
+		<div class="text-muted max-w-page mx-auto flex flex-col gap-3 px-5 py-6 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
+			<p>
+				© {year} {SITE.name}. All rights reserved.
+			</p>
+			<ul class="flex flex-wrap gap-x-6 gap-y-2">
+				{SITE.social.map((link) => (
+					<li>
+						<a href={link.href} rel="noopener" class="hover:text-ink transition-colors">
+							{link.label}
+						</a>
+					</li>
+				))}
+				<li>
+					<a href="/privacy" class="hover:text-ink transition-colors">
+						Privacy
+					</a>
+				</li>
+				<li>
+					<a href="/terms" class="hover:text-ink transition-colors">
+						Terms
+					</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</footer>

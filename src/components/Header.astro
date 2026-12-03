@@ -1,0 +1,29 @@
+---
+import Button from './Button.astro';
+import MobileMenu from './react/MobileMenu';
+import { SITE } from '@/site.config';
+
+const { pathname } = Astro.url;
+const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+---
+
+<header class="border-line bg-ground/85 sticky top-0 z-40 border-b backdrop-blur">
+	<div class="max-w-page mx-auto flex h-16 items-center justify-between gap-6 px-5 sm:px-8">
+		<a href="/" class="text-lg font-semibold tracking-tight">
+			{SITE.name}
+		</a>
+		<nav aria-label="Main" class="hidden items-center gap-8 md:flex">
+			{SITE.nav.map((link) => (
+				<a
+					href={link.href}
+					aria-current={isCurrent(link.href) ? 'page' : undefined}
+					class="text-muted hover:text-ink aria-[current=page]:text-ink text-sm font-medium transition-colors"
+				>
+					{link.label}
+				</a>
+			))}
+			<Button href={SITE.cta.href}>{SITE.cta.label}</Button>
+		</nav>
+		<MobileMenu client:media="(max-width: 767px)" links={SITE.nav} cta={SITE.cta} />
+	</div>
+</header>
